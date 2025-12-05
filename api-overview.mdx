@@ -1,0 +1,187 @@
+---
+title: API Overview
+description: Comprehensive guide to using Grupotombini Documentation APIs
+---
+
+## API Overview
+
+Grupotombini Documentation provides a comprehensive REST API that allows you to programmatically manage your documentation spaces, content, and team members. Our API follows RESTful principles and uses JSON for request and response payloads.
+
+<Tabs>
+  <Tab title="REST Principles" icon="code">
+    Our API adheres to REST conventions with predictable URLs and HTTP methods.
+  </Tab>
+  <Tab title="JSON Format" icon="file-text">
+    All requests and responses use JSON format for data exchange.
+  </Tab>
+  <Tab title="Versioning" icon="tag">
+    API versions are indicated in the URL path for stability.
+  </Tab>
+</Tabs>
+
+## Core Endpoints
+
+The Grupotombini API is organized around core resources that represent different aspects of your documentation.
+
+<Columns cols={3}>
+  <Card title="Spaces" icon="folder" href="#spaces">
+    Manage documentation spaces and their settings.
+  </Card>
+  <Card title="Documents" icon="file-text" href="#documents">
+    Create, update, and manage documentation content.
+  </Card>
+  <Card title="Users" icon="users" href="#users">
+    Handle user accounts and team management.
+  </Card>
+</Columns>
+
+## Authentication
+
+All API requests require authentication using API keys or OAuth tokens.
+
+<Steps>
+  <Step title="Get API Key" icon="key">
+    Generate an API key from your account settings.
+    
+    <CodeGroup tabs="curl,python">
+      ````bash
+      curl -X GET https://api.grupotombini.com/user/api-keys \
+        -H "Authorization: Bearer YOUR_TOKEN"
+      ````
+      ````python
+      import requests
+      
+      response = requests.get(
+          'https://api.grupotombini.com/user/api-keys',
+          headers={'Authorization': 'Bearer YOUR_TOKEN'}
+      )
+      
+      print(response.json())
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Include in Requests" icon="send">
+    Add the API key to request headers.
+  </Step>
+  <Step title="Handle Errors" icon="alert-triangle">
+    Check for authentication errors in responses.
+  </Step>
+</Steps>
+
+<Callout kind="alert">Keep your API keys secure and never expose them in client-side code.</Callout>
+
+## Error Handling
+
+The API uses standard HTTP status codes and provides detailed error messages in JSON format.
+
+| Status Code | Meaning |
+|-------------|---------|
+| 200 | Success |
+| 201 | Created |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+
+<Expandable title="Common Errors" default-open="false">
+  - **400 Bad Request**: Invalid request parameters or body
+  - **401 Unauthorized**: Missing or invalid authentication
+  - **403 Forbidden**: Insufficient permissions
+  - **404 Not Found**: Resource does not exist
+  - **429 Too Many Requests**: Rate limit exceeded
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Rate Limiting" default-open="false">
+    API requests are subject to rate limits based on your plan.
+  </Expandable>
+  <Expandable title="Error Response Format" default-open="false">
+    Errors include a code, message, and optional details.
+  </Expandable>
+</ExpandableGroup>
+
+## SDKs and Libraries
+
+We provide official SDKs and community libraries to simplify API integration.
+
+<Tabs>
+  <Tab title="Python" icon="code">
+    ```python
+    from grupotombini import Client
+    
+    client = Client(api_key='your_api_key')
+    spaces = client.spaces.list()
+    
+    for space in spaces:
+        print(f"Space: {space.name}")
+    ```
+  </Tab>
+  <Tab title="JavaScript" icon="code">
+    ```javascript
+const Grupotombini = require('grupotombini');
+
+const client = new Grupotombini.Client({
+  apiKey: 'your_api_key'
+});
+
+client.spaces.list().then(spaces => {
+  spaces.forEach(space => {
+    console.log(`Space: ${space.name}`);
+  });
+});
+```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">Use our SDKs for faster development and automatic handling of authentication and error retry logic.</Callout>
+
+```mermaid
+graph TD
+    A[Client] --> B[API Gateway]
+    B --> C[Authentication]
+    C --> D{Valid?}
+    D -->|Yes| E[Process Request]
+    D -->|No| F[Return 401]
+    E --> G[Return Response]
+```
+
+<Request tabs="curl,python" show-lines="true">
+  ````bash
+  curl -X GET https://api.grupotombini.com/spaces \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json"
+  ````
+  ````python
+  import requests
+  
+  response = requests.get(
+      'https://api.grupotombini.com/spaces',
+      headers={
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+      }
+  )
+  
+  print(response.json())
+  ````
+</Request>
+
+<Response tabs="200,401" show-lines="false">
+```json
+[
+  {
+    "id": "space_123",
+    "name": "My Documentation",
+    "description": "Project docs",
+    "visibility": "private"
+  }
+]
+```
+```json
+{
+  "error": "Unauthorized",
+  "message": "Invalid API key"
+}
+```
+</Response>

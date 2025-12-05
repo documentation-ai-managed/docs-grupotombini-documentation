@@ -1,0 +1,141 @@
+---
+title: Authentication
+description: Learn how to authenticate with Grupotombini Documentation APIs and manage access
+---
+
+## Authentication Overview
+
+Grupotombini Documentation uses a secure authentication system to protect your documentation spaces and ensure that only authorized users can access sensitive content. We support multiple authentication methods, including API keys, OAuth tokens, and team-based access controls.
+
+<Tabs>
+  <Tab title="API Keys" icon="key">
+    API keys provide a simple way to authenticate API requests. Each key is associated with specific permissions.
+    
+    <ParamField path="api_key" param-type="string" required="true">
+      Your API key for authentication.
+    </ParamField>
+    
+    <ResponseField name="success" field-type="boolean" required="true">
+      Indicates whether the authentication was successful.
+    </ResponseField>
+  </Tab>
+  <Tab title="OAuth" icon="lock">
+    OAuth tokens enable secure, delegated access without sharing credentials.
+    
+    <Steps>
+      <Step title="Register App" icon="settings">
+        Register your application in the developer console.
+      </Step>
+      <Step title="Get Authorization" icon="check-circle">
+        Obtain authorization code from the user.
+      </Step>
+      <Step title="Exchange Token" icon="refresh-cw">
+        Exchange the code for an access token.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## API Key Management
+
+API keys are the primary method for authenticating API requests to Grupotombini Documentation. Keys can be generated, rotated, and revoked as needed.
+
+<Steps>
+  <Step title="Generate Key" icon="plus">
+    Create a new API key from your account settings.
+    
+    <CodeGroup tabs="curl,python">
+      ````bash
+      curl -X POST https://api.grupotombini.com/keys \
+        -H "Authorization: Bearer YOUR_TOKEN" \
+        -H "Content-Type: application/json" \
+        -d '{"name":"My API Key","permissions":["read","write"]}'
+      ````
+      ````python
+      import requests
+      
+      headers = {
+          'Authorization': 'Bearer YOUR_TOKEN',
+          'Content-Type': 'application/json'
+      }
+      
+      response = requests.post(
+          'https://api.grupotombini.com/keys',
+          headers=headers,
+          json={
+              'name': 'My API Key',
+              'permissions': ['read', 'write']
+          }
+      )
+      
+      print(response.json())
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Configure Permissions" icon="shield">
+    Set appropriate permissions for the key.
+  </Step>
+  <Step title="Use in Requests" icon="send">
+    Include the key in your API requests.
+  </Step>
+</Steps>
+
+<Callout kind="alert">Always keep your API keys secure and rotate them regularly to maintain security.</Callout>
+
+## Team Access Control
+
+For team collaboration, Grupotombini Documentation provides role-based access control (RBAC) that allows you to define different permission levels for team members.
+
+| Role | Permissions |
+|------|------------|
+| Owner | Full access to all spaces and settings |
+| Admin | Manage spaces, users, and content |
+| Editor | Create and edit documentation |
+| Viewer | Read-only access to documentation |
+
+<Expandable title="Permission Details" default-open="false">
+  - **Owner**: Can manage billing, delete spaces, and assign roles
+  - **Admin**: Can create spaces, invite users, and manage content
+  - **Editor**: Can create, edit, and publish documentation
+  - **Viewer**: Can view and search documentation
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Inviting Team Members" default-open="false">
+    Send invitations to team members via email.
+  </Expandable>
+  <Expandable title="Managing Roles" default-open="false">
+    Update user roles through the team management interface.
+  </Expandable>
+</ExpandableGroup>
+
+## Security Best Practices
+
+To maintain the security of your documentation, follow these best practices when implementing authentication.
+
+<Steps>
+  <Step title="Use HTTPS" icon="lock">
+    Always use HTTPS for all API requests.
+  </Step>
+  <Step title="Rotate Keys" icon="refresh-cw">
+    Regularly rotate API keys and revoke unused ones.
+  </Step>
+  <Step title="Monitor Access" icon="eye">
+    Monitor API usage and access logs for suspicious activity.
+  </Step>
+  <Step title="Enable MFA" icon="shield">
+    Enable multi-factor authentication for admin accounts.
+  </Step>
+</Steps>
+
+<Callout kind="success">Grupotombini Documentation supports industry-standard security protocols including OAuth 2.0, JWT tokens, and SAML SSO.</Callout>
+
+```mermaid
+graph TD
+    A[Client] --> B[Authentication Server]
+    B --> C[Validate Credentials]
+    C --> D{Valid?}
+    D -->|Yes| E[Issue Token]
+    D -->|No| F[Reject]
+    E --> G[Access API]
+```

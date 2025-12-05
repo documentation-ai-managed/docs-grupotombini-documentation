@@ -1,0 +1,129 @@
+---
+title: Introduction
+description: Overview of Grupotombini Documentation and its core capabilities
+---
+
+## Getting Started
+
+Grupotombini Documentation is your comprehensive platform for organizing, managing, and sharing project documentation. Whether you're building APIs, maintaining codebases, or creating user guides, our platform provides the tools you need to create professional, searchable documentation that scales with your team. This documentation space serves as the central hub for all your project information, enabling seamless collaboration and knowledge sharing.
+
+<Columns cols={3}>
+  <Card title="Quick Setup" icon="zap" href="#quick-setup">
+    Get started in minutes with our streamlined setup process.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Work together with your team on documentation projects.
+  </Card>
+  <Card title="API Integration" icon="code" href="#api-integration">
+    Connect with your existing tools and workflows.
+  </Card>
+</Columns>
+
+## Key Features
+
+Grupotombini Documentation offers a powerful set of features designed to streamline your documentation workflow. Our platform supports multiple documentation formats, including Markdown and MDX, allowing you to create rich, interactive content with code examples, diagrams, and embedded media.
+
+<Tabs>
+  <Tab title="Markdown Support" icon="file-text">
+    Write documentation using familiar Markdown syntax, with support for tables, lists, and code blocks.
+    
+    ```markdown
+    # Example Documentation
+    
+    ## Features
+    - Easy to use
+    - Fast rendering
+    - Rich formatting
+    
+    | Feature | Status |
+    |---------|--------|
+    | Tables | ✅ |
+    | Code blocks | ✅ |
+    | Images | ✅ |
+    ```
+  </Tab>
+  <Tab title="Team Features" icon="users">
+    Collaborate with your team members in real-time, with version control and review workflows.
+    
+    <Steps>
+      <Step title="Invite Team" icon="user-plus">
+        Add team members to your documentation space.
+      </Step>
+      <Step title="Set Permissions" icon="shield">
+        Configure access levels for different team roles.
+      </Step>
+      <Step title="Start Collaborating" icon="users">
+        Begin working together on documentation projects.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Quick Setup
+
+Getting started with Grupotombini Documentation is straightforward. Our platform provides a user-friendly interface that guides you through the initial configuration process.
+
+<Steps>
+  <Step title="Create Account" icon="user">
+    Sign up for a Grupotombini account using your email address.
+    
+    <CodeGroup tabs="curl,python">
+      ````bash
+      curl -X POST https://api.grupotombini.com/auth/signup \
+        -H "Content-Type: application/json" \
+        -d '{"email":"user@example.com","password":"securepass123"}'
+      ````
+      ````python
+      import requests
+      
+      response = requests.post(
+          'https://api.grupotombini.com/auth/signup',
+          json={
+              'email': 'user@example.com',
+              'password': 'securepass123'
+          }
+      )
+      print(response.json())
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Create Space" icon="folder">
+    Set up your first documentation space and configure basic settings.
+  </Step>
+  <Step title="Add Content" icon="plus">
+    Start adding documentation pages, APIs, and resources.
+  </Step>
+</Steps>
+
+<Callout kind="tip">Pro tip: Use our template library to quickly create common documentation types like API references, user guides, and changelogs.</Callout>
+
+## API Integration
+
+Grupotombini Documentation integrates seamlessly with your existing development workflow. Our REST API allows you to programmatically manage documentation, automate publishing, and sync content with external systems.
+
+<Expandable title="API Endpoints" default-open="false">
+  Our API provides endpoints for:
+  - Document management (create, read, update, delete)
+  - Space administration
+  - User and team management
+  - Content versioning and publishing
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Authentication" default-open="false">
+    All API requests require authentication using API keys or OAuth tokens.
+  </Expandable>
+  <Expandable title="Rate Limits" default-open="false">
+    API requests are subject to rate limiting based on your plan tier.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[User] --> B[Grupotombini API]
+    B --> C[Documentation Space]
+    C --> D[Pages & Content]
+    D --> E[Search & Access]
+```
+
+<Callout kind="info">For detailed API documentation, visit our API Reference section.</Callout>

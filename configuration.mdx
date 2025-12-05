@@ -1,0 +1,175 @@
+---
+title: Configuration
+description: Configure Grupotombini Documentation settings and customize your documentation spaces
+---
+
+## Configuration Overview
+
+Grupotombini Documentation offers extensive configuration options to customize your documentation spaces according to your team's needs. From branding and themes to access controls and integrations, our platform provides the flexibility to create a documentation experience that matches your workflow.
+
+<Columns cols={3}>
+  <Card title="Space Settings" icon="settings" href="#space-settings">
+    Configure your documentation space properties.
+  </Card>
+  <Card title="Branding" icon="palette" href="#branding">
+    Customize colors, logos, and themes.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect with external tools and services.
+  </Card>
+</Columns>
+
+## Space Settings
+
+Each documentation space has its own configuration settings that control behavior, appearance, and access.
+
+<Tabs>
+  <Tab title="General" icon="settings">
+    Basic space information and metadata.
+    
+    <ParamField path="name" param-type="string" required="true">
+      The display name for your documentation space.
+    </ParamField>
+    
+    <ParamField path="description" param-type="string" required="false">
+      A brief description of the space's purpose.
+    </ParamField>
+  </Tab>
+  <Tab title="Access" icon="lock">
+    Control who can access and modify the space.
+    
+    <ParamField path="visibility" param-type="string" required="true">
+      Set to 'public' or 'private' to control access.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Branding Configuration
+
+Customize the look and feel of your documentation to match your brand guidelines.
+
+<Steps>
+  <Step title="Upload Logo" icon="image">
+    Add your company logo to the documentation header.
+  </Step>
+  <Step title="Set Colors" icon="palette">
+    Configure primary and accent colors.
+    
+    <CodeGroup tabs="json,yaml">
+      ````json
+      {
+        "colors": {
+          "primary": "#3B82F6",
+          "secondary": "#64748B",
+          "accent": "#10B981"
+        }
+      }
+      ````
+      ````yaml
+      colors:
+        primary: '#3B82F6'
+        secondary: '#64748B'
+        accent: '#10B981'
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Apply Theme" icon="sun">
+    Choose between light, dark, or auto themes.
+  </Step>
+</Steps>
+
+<Callout kind="tip">Use consistent branding across all your documentation spaces for better recognition.</Callout>
+
+## Integrations
+
+Connect Grupotombini Documentation with your existing tools and services to streamline your workflow.
+
+<Expandable title="Supported Integrations" default-open="false">
+  - GitHub for version control and pull requests
+  - Slack for notifications and collaboration
+  - Jira for issue tracking
+  - CI/CD pipelines for automated publishing
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="GitHub Integration" default-open="false">
+    Sync documentation with GitHub repositories for version control.
+  </Expandable>
+  <Expandable title="Slack Notifications" default-open="false">
+    Receive updates when documentation is published or modified.
+  </Expandable>
+</ExpandableGroup>
+
+## Advanced Settings
+
+For power users, Grupotombini Documentation provides advanced configuration options.
+
+<Steps>
+  <Step title="Custom Domains" icon="globe">
+    Use your own domain for documentation URLs.
+  </Step>
+  <Step title="API Limits" icon="bar-chart">
+    Configure rate limits and usage quotas.
+  </Step>
+  <Step title="Webhooks" icon="webhook">
+    Set up webhooks for real-time notifications.
+  </Step>
+</Steps>
+
+<Callout kind="info">Advanced settings require admin privileges and may affect billing.</Callout>
+
+```mermaid
+graph TD
+    A[Configuration] --> B[Space Settings]
+    A --> C[Branding]
+    A --> D[Integrations]
+    B --> E[General]
+    B --> F[Access]
+    C --> G[Colors]
+    C --> H[Themes]
+    D --> I[GitHub]
+    D --> J[Slack]
+```
+
+<Request tabs="curl,python" show-lines="true">
+  ````bash
+  curl -X PUT https://api.grupotombini.com/spaces/my-space/config \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{"name":"Updated Space","visibility":"private"}'
+  ````
+  ````python
+  import requests
+  
+  response = requests.put(
+      'https://api.grupotombini.com/spaces/my-space/config',
+      headers={
+          'Authorization': 'Bearer YOUR_TOKEN',
+          'Content-Type': 'application/json'
+      },
+      json={
+          'name': 'Updated Space',
+          'visibility': 'private'
+      }
+  )
+  
+  print(response.json())
+  ````
+</Request>
+
+<Response tabs="200,400" show-lines="false">
+```json
+{
+  "id": "space_123",
+  "name": "Updated Space",
+  "visibility": "private",
+  "updated_at": "2024-01-15T10:30:00Z"
+}
+```
+```json
+{
+  "error": "Invalid configuration",
+  "message": "Visibility must be 'public' or 'private'"
+}
+```
+</Response>

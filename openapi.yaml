@@ -1,0 +1,152 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Grupotombini Documentation API
+  license:
+    name: MIT
+servers:
+  - url: https://api.grupotombini.com/v1
+paths:
+  /spaces:
+    get:
+      summary: List all documentation spaces for the authenticated user
+      operationId: listSpaces
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of documentation spaces
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Spaces'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new documentation space with specified configuration settings
+      operationId: createSpace
+      responses:
+        201:
+          description: Null response
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /spaces/{spaceId}:
+    get:
+      summary: Retrieve detailed information about a specific documentation space including metadata and settings
+      operationId: showSpaceById
+      parameters:
+        - name: spaceId
+          in: path
+          required: true
+          description: The id of the documentation space to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Spaces'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /documents:
+    get:
+      summary: Retrieve a paginated list of all documents across the user's documentation spaces
+      operationId: listDocuments
+      parameters:
+        - name: space_id
+          in: query
+          description: Filter documents by specific space identifier
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: A paginated collection of document objects with metadata
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Documents'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Space:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        tag:
+          type: string
+    Spaces:
+      type: array
+      items:
+        $ref: '#/components/schemas/Space'
+    Document:
+      required:
+        - id
+        - title
+        - space_id
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        space_id:
+          type: integer
+          format: int64
+        content:
+          type: string
+    Documents:
+      type: array
+      items:
+        $ref: '#/components/schemas/Document'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
